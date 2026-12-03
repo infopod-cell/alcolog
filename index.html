@@ -114,6 +114,14 @@
     <!-- ЭКРАН 4: СОХРАНЕНИЕ -->
     <div id="screen-save" class="screen">
         <div class="container">
+        <div class="summary-tile">
+            <span class="stat-label">ВАЛЮТА</span>
+            <div class="cur-row">
+                <button class="cur-btn" id="cur-rub" onclick="setCurrency('RUB')">₽ Рубли</button>
+                <button class="cur-btn" id="cur-uah" onclick="setCurrency('UAH')">₴ Гривны</button>
+            </div>
+            <span class="settings-hint">Новые записи — в выбранной валюте. Старые сохраняют свою.</span>
+        </div>
             <h1>Сохранение</h1>
             <p class="save-hint">Все записи хранятся только на этом телефоне. Раз в неделю скачивай копию в файл, чтобы не потерять данные.</p>
             <button class="tile-btn save-action" onclick="exportData()">Сохранить данные</button>
@@ -138,8 +146,8 @@
             <span>Аналитика</span>
         </button>
         <button class="tab" id="tab-save" onclick="switchTab('save')">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>Сохранение</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>Настройки</span>
         </button>
     </nav>
 
