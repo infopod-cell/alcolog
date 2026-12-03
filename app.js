@@ -25,6 +25,23 @@ const MONTH_NAMES = ['Январь','Февраль','Март','Апрель','
 
 let entries = JSON.parse(localStorage.getItem('drinkTrackerData')) || [];
 let memory = JSON.parse(localStorage.getItem('drinkTrackerMemory')) || {};
+let currency = localStorage.getItem('drinkTrackerCurrency') || 'RUB';
+const CUR_SYMBOLS = { RUB: '₽', UAH: '₴' };
+
+function setCurrency(c) {
+    currency = c;
+    localStorage.setItem('drinkTrackerCurrency', c);
+    render();
+}
+
+function moneyString(sums) {
+    const other = currency === 'RUB' ? 'UAH' : 'RUB';
+    const parts = [];
+    if (sums[currency] > 0) parts.push(formatNumber(sums[currency]) + ' ' + CUR_SYMBOLS[currency]);
+    if (sums[other] > 0) parts.push(formatNumber(sums[other]) + ' ' + CUR_SYMBOLS[other]);
+    if (!parts.length) return '0 ' + CUR_SYMBOLS[currency];
+    return parts.join(' + ');
+}
 
 let viewYear, viewMonth;          // календарь
 let viewYearA;                    // аналитика
