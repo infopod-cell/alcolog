@@ -16,7 +16,7 @@ const PRODUCTS = {
     energy:    { name: 'Энергетик', type: 'mixer',  defVol: 0.45 }
 };
 
-const ALC_KEYS = ['beer', 'gin', 'rum', 'whiskey', 'tincture', 'wine', 'cognac'];
+const ALC_KEYS = ['beer', 'gin', 'rum', 'whiskey', 'tincture', 'wine', 'cognac', 'vodka'];
 const MIX_KEYS = ['tonic', 'cola', 'lemonade', 'juice', 'energy'];
 const VOL_OPTIONS = [0.33, 0.5, 0.7, 1, 1.5, 2, 3];
 
