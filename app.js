@@ -215,11 +215,11 @@ function renderDayDetails() {
         dayEntries.forEach(e => {
             money += e.price;
             items += '<li><span class="dp-text">' + e.name + ', ' + fmtEntryVol(e) + '</span>' +
-                '<span class="dp-right">' + formatNumber(e.price) + ' ₽' +
+                '<span class="dp-right">' + entryMoney(e) +
                 '<button class="delete-btn" onclick="deleteEntry(' + e.id + ')">×</button></span></li>';
         });
         html += '<ul class="day-plain">' + items + '</ul>';
-        html += '<div class="day-totals">Итого: ' + formatNumber(money) + ' ₽</div>';
+        html += '<div class="day-totals">Итого: ' + dayMoney(dayEntries) + '</div>';
     } else {
         html += '<div class="day-hint">В этот день записей нет.</div>';
     }
@@ -496,8 +496,11 @@ function renderSheetRows() {
 
 function updateTotal() {
     const sums = { RUB: 0, UAH: 0 };
-    sheet.rows.forEach(r => { sums[r.cur || currency] += r.price; });
+    sheet.rows.forEach(r => { sums[currency] += Number(r.price) || 0; });
     document.getElementById('sheet-total').textContent = moneyString(sums);
+    document.querySelectorAll('.sheet input').forEach(inp => {
+        inp.placeholder = CUR_SYMBOLS[currency];
+    });
 }
 
 // ========== ПИКЕР ==========
