@@ -574,7 +574,7 @@ function saveSheet() {
             type: p.type,
             volume: r.volume,
             unit: 'l',
-            price: price
+            price: price,
             cur: currency,
         });
 
