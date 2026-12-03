@@ -43,6 +43,16 @@ function moneyString(sums) {
     return parts.join(' + ');
 }
 
+function entryMoney(e) {
+    return formatNumber(e.price) + ' ' + CUR_SYMBOLS[e.cur || 'RUB'];
+}
+
+function dayMoney(list) {
+    const s = { RUB: 0, UAH: 0 };
+    list.forEach(e => { s[e.cur || 'RUB'] += e.price; });
+    return moneyString(s);
+}
+
 let viewYear, viewMonth;          // календарь
 let viewYearA;                    // аналитика
 let selectedDayKey = null;
