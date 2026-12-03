@@ -6,7 +6,9 @@
     "background_color": "#121212",
     "theme_color": "#121212",
     "description": "Личный трекер выпитого и потраченного",
-        "icons": [
+    "orientation": "portrait",
+    "id": "/alcology/",
+    "icons": [
         {
             "src": "icon.png",
             "sizes": "512x512",
