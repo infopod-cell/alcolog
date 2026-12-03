@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.infopod_cell.twa",
+        "sha256_cert_fingerprints": ["3A:9C:44:13:AD:CB:05:7E:B9:7F:D2:98:C2:2A:5A:BE:4E:6A:0E:3D:57:D6:4B:D2:7D:BD:04:EA:43:33:D3:46"]
+      }
+    }]
