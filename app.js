@@ -4,6 +4,7 @@ const PRODUCTS = {
     gin:       { name: 'Джин',      type: 'strong', defVol: 0.5 },
     rum:       { name: 'Ром',       type: 'strong', defVol: 0.5 },
     whiskey:   { name: 'Виски',     type: 'strong', defVol: 0.5 },
+    vodka:     { name: 'Водка',     type: 'strong',  defVol: 0.5 },
     tincture:  { name: 'Настойка',  type: 'strong', defVol: 0.5 },
     wine:      { name: 'Вино',      type: 'wine',   defVol: 0.7 },
     cognac:    { name: 'Коньяк',    type: 'strong', defVol: 0.5 },
@@ -861,4 +862,5 @@ function renderMascot() {
     }
 
     el.textContent = pickPhrase(PHRASES.idle);
+    document.addEventListener('contextmenu', e => e.preventDefault());
 }
