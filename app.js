@@ -250,13 +250,13 @@ function monthStats(year, month) {
     const isCurrent = year === now.getFullYear() && month === now.getMonth();
     const elapsed = isCurrent ? now.getDate() : daysInMonth;
 
-    let money = 0, beer = 0, wine = 0, strong = 0;
+    let money = { RUB: 0, UAH: 0 }, beer = 0, wine = 0, strong = 0;
     const daySet = new Set();
 
     entries.forEach(e => {
         const d = new Date(e.timestamp);
         if (d.getFullYear() !== year || d.getMonth() !== month) return;
-        money += e.price;
+        money[e.cur || 'RUB'] += e.price;
         const l = entryLiters(e);
         if (e.type === 'beer') beer += l;
         if (e.type === 'wine') wine += l;
@@ -311,7 +311,7 @@ function renderAnalytics() {
         tile.className = 'month-tile';
         tile.innerHTML =
             '<div class="month-head"><span class="month-name">' + MONTH_NAMES[md.month] + '</span>' +
-            '<span class="month-money">' + formatNumber(md.money) + ' ₽</span></div>' +
+            '<span class="month-money">' + moneyString(md.money) + '</span></div>' +
             '<div class="month-bar-row"><div class="month-bar">' + bar + '</div>' +
             '<span class="month-liters">' + fmtL(md.liters) + ' л</span></div>' +
             '<div class="month-types">Пиво ' + fmtL(md.beer) + ' · Вино ' + fmtL(md.wine) + ' · Крепкое ' + fmtL(md.strong) + '</div>' +
@@ -485,9 +485,9 @@ function renderSheetRows() {
 }
 
 function updateTotal() {
-    let total = 0;
-    sheet.rows.forEach(r => { total += parseFloat(r.price) || 0; });
-    document.getElementById('sheet-total').textContent = formatNumber(total) + ' ₽';
+    const sums = { RUB: 0, UAH: 0 };
+    sheet.rows.forEach(r => { sums[r.cur || currency] += r.price; });
+    document.getElementById('sheet-total').textContent = moneyString(sums);
 }
 
 // ========== ПИКЕР ==========
@@ -575,6 +575,7 @@ function saveSheet() {
             volume: r.volume,
             unit: 'l',
             price: price
+            cur: currency,
         });
 
         memory[r.product] = { volume: r.volume, price: price };
@@ -613,20 +614,27 @@ function render() {
         return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
     });
 
-    let stats = { money: 0, beer: 0, wine: 0, strong: 0 };
+        let stats = { money: { RUB: 0, UAH: 0 }, beer: 0, wine: 0, strong: 0 };
 
     monthEntries.forEach(entry => {
-        stats.money += entry.price;
+        stats.money[entry.cur || 'RUB'] += entry.price;
         if (entry.type === 'beer') stats.beer += entryLiters(entry);
         if (entry.type === 'wine') stats.wine += entryLiters(entry);
         if (entry.type === 'strong') stats.strong += entryLiters(entry);
     });
 
-    let moneyAll = 0;
-    entries.forEach(e => { moneyAll += e.price; });
+        const moneyAll = { RUB: 0, UAH: 0 };
+    entries.forEach(e => { moneyAll[e.cur || 'RUB'] += e.price; });
 
-    document.getElementById('stat-money-month').textContent = formatNumber(stats.money) + ' ₽';
-    document.getElementById('stat-money-all').textContent = formatNumber(moneyAll) + ' ₽';
+    document.getElementById('stat-money-month').textContent = moneyString(stats.money);
+    document.getElementById('stat-money-all').textContent = moneyString(moneyAll);
+
+    const rubBtn = document.getElementById('cur-rub');
+    const uahBtn = document.getElementById('cur-uah');
+    if (rubBtn && uahBtn) {
+        rubBtn.classList.toggle('active', currency === 'RUB');
+        uahBtn.classList.toggle('active', currency === 'UAH');
+    }
         const monthName = MONTH_NAMES[now.getMonth()].toLowerCase();
     document.getElementById('home-month-title').textContent = 'Выпито за ' + monthName;
     document.getElementById('home-days-title').textContent = 'Дни за ' + monthName;
