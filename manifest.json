@@ -7,7 +7,7 @@
     "theme_color": "#121212",
     "description": "Личный трекер выпитого и потраченного",
     "orientation": "portrait",
-    "id": "/alcology/",
+    "id": "/alcolog/",
     "icons": [
         {
             "src": "icon.png",
